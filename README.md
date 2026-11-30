@@ -3,7 +3,8 @@
 [![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-V14-orange.svg)](https://foundryvtt.com)
 [![Systems](https://img.shields.io/badge/Systems-Any-blue.svg)](https://foundryvtt.com/packages/systems)
 [![Latest Release](https://img.shields.io/github/v/release/nschoenwald/niks-copy-environment?color=purple)](https://github.com/nschoenwald/niks-copy-environment/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-copy-environment/total)](https://github.com/nschoenwald/niks-copy-environment/releases)
+[![Latest Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-copy-environment/latest/module.zip?label=latest%20downloads)](https://github.com/nschoenwald/niks-copy-environment/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/nschoenwald/niks-copy-environment/module.zip?label=total%20downloads)](https://github.com/nschoenwald/niks-copy-environment/releases)
 
 Copy your Foundry setup (core, system and module versions) in one click, and move world, user and player settings between worlds with a preview of every change. Works with **any game system** in **Foundry VTT v14**, and is tuned for **D&D 5e 6.x**.
 
