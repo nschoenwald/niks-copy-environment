@@ -2,6 +2,10 @@
 
 All notable changes to **Nik's Copy Environment (`niks-copy-environment`)** are documented in this file.
 
+## [14.4.3] - 2026-11-30
+### Changed
+- **Foundry 14.371**: Verified with Foundry 14.371. Nothing else changes.
+
 ## [14.4.2] - 2026-11-09
 ### Changed
 - **French translation**: Fully reviewed by Kameleau, including the parts added since the module was renamed. Thank you!
