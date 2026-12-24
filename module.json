@@ -21,9 +21,9 @@
   "url": "https://github.com/nschoenwald/niks-copy-environment",
   "bugs": "https://github.com/nschoenwald/niks-copy-environment/issues",
   "changelog": "https://github.com/nschoenwald/niks-copy-environment/blob/main/CHANGELOG.md",
-  "version": "14.4.3",
+  "version": "14.5.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "14.371",
     "verified": "14.371",
     "maximum": "14"
   },

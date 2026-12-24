@@ -12,7 +12,6 @@
     },
     "message": "Liste erstellt mit Nik's Copy Environment: https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "System Daten wurden in die Zwischenablage kopiert.",
-    "updatedReloading": "Welteinstellungen aktualisiert. Die Welt wird in 4 Sekunden neu geladen...",
     "filters": {
       "all": "Alle",
       "changed": "Geändert"
@@ -24,12 +23,15 @@
       "missing": "Nicht installiert",
       "missingTooltip": "Das Modul ist in dieser Foundry-VTT-Instanz nicht installiert",
       "system": "System / Kern",
-      "players": "Spieler"
+      "players": "Spieler",
+      "coreGroup": "Kern",
+      "systemGroup": "System"
     },
     "actions": {
       "selectAll": "Alle auswählen",
       "activeOnly": "Nur aktive",
-      "deselectAll": "Auswahl aufheben"
+      "deselectAll": "Auswahl aufheben",
+      "shownOnly": "Betrifft nur Einträge, die Suche und Filter gerade anzeigen"
     },
     "export": {
       "title": "Einstellungen & Umgebung exportieren",
@@ -44,7 +46,11 @@
       "defaultTag": "Standard",
       "defaultSettingHint": "Der Wert entspricht dem Standard des Moduls",
       "modifiedTag": "Geändert",
-      "unchangedTag": "Unverändert"
+      "unchangedTag": "Unverändert",
+      "unregisteredHint": "In der Weltdatenbank gespeicherte Einstellung, die gerade nicht verwendet wird, zum Beispiel weil ihr Modul inaktiv ist",
+      "sensitiveTag": "Privat?",
+      "sensitiveHint": "Der Name deutet auf ein Passwort, einen API-Schlüssel oder Ähnliches hin",
+      "sensitiveNotice": "Einige ausgewählte Einträge, markiert mit \"Privat?\", enthalten möglicherweise Passwörter oder API-Schlüssel. Gib die Datei nur an Personen weiter, denen du vertraust."
     },
     "import": {
       "title": "Einstellungen & Umgebung importieren",
@@ -52,18 +58,59 @@
       "summaryCount": "{settings} von {totalSettings} Einstellungen, {players} Spieleränderungen ausgewählt",
       "invalidFileError": "Ungültiges Format der Einstellungsdatei.",
       "nothingSelected": "Es sind keine Einstellungen oder Spieleränderungen für den Import ausgewählt.",
-      "noChangesApplied": "Es wurden keine Änderungen übernommen.",
       "errorOccurred": "Beim Importieren der Einstellungen ist ein Fehler aufgetreten.",
       "missingNotice": "Einige ausgewählte Einstellungen gehören zu Modulen, die auf diesem Foundry-Server NICHT installiert sind. Sie können in der Datenbank gespeichert werden, wirken aber erst, wenn die Module installiert sind.",
-      "missingConfirmWarning": "Du hast {count} Einstellung(en) von nicht installierten Modulen ausgewählt. Sollen sie trotzdem in der Weltdatenbank gespeichert werden?",
       "save": "Ausgewählte Einstellungen importieren",
       "newValue": "Neuer Wert",
       "currentValue": "Aktueller Wert",
-      "notFound": "Die folgenden Spieler in der Import Datei existieren nicht in dieser Welt und werden ausgelassen.",
-      "existingPlayerValues": "Bereits existierende Spieler, die unverändert sind und deshalb ausgelassen werden:",
-      "updatedPlayer": "Spieler Einstellungen angepasst für: {name}",
       "warning": "Warnung",
-      "warningMessage": "Sie haben sich entschieden, die ausgewählten Module nicht zu importieren. Falls dies unbeabsichtigt war, aktivieren Sie den oben stehenden Wert \"core.moduleConfiguration\""
+      "warningMessage": "Du hast dich entschieden, die ausgewählten Module nicht zu importieren. Falls das unbeabsichtigt war, setze unten in der Liste das Häkchen bei \"core.moduleConfiguration\".",
+      "newerFileError": "Diese Datei wurde mit einer neueren Version von Nik's Copy Environment erstellt. Aktualisiere das Modul, um sie zu importieren.",
+      "rejectedError": "Der Import wurde abgelehnt und nichts wurde geändert: {error}",
+      "partialError": "Der Import wurde mittendrin abgebrochen, einige Änderungen sind bereits gespeichert: {error}",
+      "successReloading": "Import abgeschlossen. Neu geladen wird in 4 Sekunden...",
+      "reloadNow": "Jetzt neu laden",
+      "lockedTag": "Gesperrt",
+      "locks": {
+        "permission": "Du hast keine Berechtigung, dies zu ändern.",
+        "ownRole": "Deine eigene Rolle wird nie importiert, damit du dich nicht aus der Welt aussperren kannst.",
+        "invalid": "Dieser Wert ist in dieser Welt nicht gültig.",
+        "optOut": "Dieses Modul erlaubt nicht, dass seine Einstellungen exportiert oder importiert werden."
+      },
+      "flagName": "Moduldaten: {name}",
+      "fields": {
+        "avatar": "Avatar",
+        "color": "Farbe",
+        "permissions": "Berechtigungen",
+        "role": "Rolle"
+      },
+      "plan": {
+        "title": "Import bestätigen",
+        "intro": "Der Import ändert:",
+        "world": "Welteinstellungen: {count}",
+        "user": "Deine Benutzereinstellungen: {count}",
+        "client": "Einstellungen dieses Browsers: {count}",
+        "folders": "Neue Kompendium-Ordner: {count}",
+        "players": "Spieler: {count}",
+        "missing": "Einstellungen nicht installierter Module: {count}. Sie wirken erst, wenn die Module installiert sind.",
+        "unknownScope": "Einstellungen unbekannter Art: {count}. Sie werden als Welteinstellungen gespeichert. Falls es Browser- oder Benutzereinstellungen sind, bleiben sie wirkungslos.",
+        "reloadsOthers": "Auch alle verbundenen Spieler werden neu geladen.",
+        "backup": "Zuerst eine Sicherung der aktuellen Werte herunterladen",
+        "confirm": "Importieren"
+      },
+      "unknownScopeNotice": "Diese Datei stammt aus einer älteren Version und enthält nicht, wo die Einstellungen inaktiver Module gespeichert werden. Sie sind mit \"Art unbekannt\" markiert und nicht ausgewählt. Aktiviere zuerst diese Module und importiere die Datei erneut, oder erstelle einen neuen Export.",
+      "notGMNotice": "Du bist kein SL und kannst daher nur deine eigenen Benutzer- und Browser-Einstellungen sowie Änderungen an deinem eigenen Benutzer importieren.",
+      "clientFailed": "Diese Browser-Einstellungen konnten nicht gespeichert werden. Alles andere wurde importiert.",
+      "matchLabel": "Importieren für:",
+      "matchNone": "Nicht importieren",
+      "merge": "Module und Kompendien behalten, die es nur hier gibt",
+      "mergeHint": "Module und Kompendien, die nicht in der Datei stehen, behalten in dieser Welt ihre aktuellen Einstellungen. Ohne Häkchen werden Modulliste und Kompendium-Konfiguration vollständig ersetzt."
+    },
+    "scopes": {
+      "world": "Welt",
+      "user": "Benutzer",
+      "client": "Browser",
+      "unknown": "Art unbekannt"
     }
   }
 }

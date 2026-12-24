@@ -12,7 +12,6 @@
     },
     "message": "Lista gerada com Nik's Copy Environment: https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "Dados do ambiente copiados para a área de transferência!",
-    "updatedReloading": "Configurações do mundo atualizadas. Recarregando o mundo em 4 segundos...",
     "filters": {
       "all": "Todos",
       "changed": "Alterados"
@@ -52,16 +51,11 @@
       "summaryCount": "{settings} de {totalSettings} configurações, {players} alterações de jogadores selecionadas",
       "invalidFileError": "Formato de arquivo de configurações inválido.",
       "nothingSelected": "Nenhuma configuração ou alteração de jogador selecionada para importar.",
-      "noChangesApplied": "Nenhuma alteração foi aplicada.",
       "errorOccurred": "Ocorreu um erro ao importar as configurações.",
       "missingNotice": "Algumas configurações selecionadas pertencem a módulos que NÃO estão instalados neste servidor Foundry. Elas podem ser salvas no banco de dados, mas não terão efeito até que os módulos sejam instalados.",
-      "missingConfirmWarning": "Você selecionou {count} configuração(ões) de módulos não instalados. Deseja salvá-las mesmo assim no banco de dados do mundo?",
       "save": "Importar configurações selecionadas",
       "newValue": "Novo Valor",
       "currentValue": "Valor Atual",
-      "notFound": "Os seguintes usuários no arquivo de importação não existem neste mundo e serão ignorados",
-      "existingPlayerValues": "Jogadores existentes que permanecem inalterados e serão ignorados:",
-      "updatedPlayer": "Configurações do jogador atualizadas para: {name}",
       "warning": "Aviso",
       "warningMessage": "Você escolheu não importar os módulos selecionados. Se isso não foi intencional, ative o valor \"core.moduleConfiguration\" acima."
     }

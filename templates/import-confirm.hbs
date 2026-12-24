@@ -1,0 +1,17 @@
+<p>{{localize 'niks-copy-environment.import.plan.intro'}}</p>
+<ul>
+  {{#each summary}}<li>{{this}}</li>{{/each}}
+</ul>
+{{#if missingCount}}
+<p><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize 'niks-copy-environment.import.plan.missing' count=missingCount}}</p>
+{{/if}}
+{{#if unknownScopeCount}}
+<p><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize 'niks-copy-environment.import.plan.unknownScope' count=unknownScopeCount}}</p>
+{{/if}}
+{{#if reloadsOthers}}
+<p><i class="fa-solid fa-rotate-right" inert></i> {{localize 'niks-copy-environment.import.plan.reloadsOthers'}}</p>
+{{/if}}
+<label class="checkbox">
+  <input type="checkbox" name="backup" checked />
+  {{localize 'niks-copy-environment.import.plan.backup'}}
+</label>

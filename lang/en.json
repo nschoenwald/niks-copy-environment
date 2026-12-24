@@ -12,7 +12,6 @@
     },
     "message": "List generated with Nik's Copy Environment: https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "Environment data copied to clipboard!",
-    "updatedReloading": "Updated world settings. Reloading world in 4 seconds...",
     "filters": {
       "all": "All",
       "changed": "Changed"
@@ -24,12 +23,15 @@
       "missing": "Not Installed",
       "missingTooltip": "Module is not installed in this Foundry VTT instance",
       "system": "System / Core",
-      "players": "Players"
+      "players": "Players",
+      "coreGroup": "Core",
+      "systemGroup": "System"
     },
     "actions": {
       "selectAll": "Select All",
       "activeOnly": "Active Only",
-      "deselectAll": "Deselect All"
+      "deselectAll": "Deselect All",
+      "shownOnly": "Only affects entries that are currently shown by the search and filters"
     },
     "export": {
       "title": "Export Settings & Environment",
@@ -44,7 +46,11 @@
       "defaultTag": "Default",
       "defaultSettingHint": "Setting value matches the module default",
       "modifiedTag": "Modified",
-      "unchangedTag": "Unchanged"
+      "unchangedTag": "Unchanged",
+      "unregisteredHint": "Setting stored in the world database that isn't in use at the moment, for example because its module is inactive",
+      "sensitiveTag": "Private?",
+      "sensitiveHint": "The name suggests a password, an API key or something similar",
+      "sensitiveNotice": "Some selected entries, marked \"Private?\", may contain passwords or API keys. Only share the file with people you trust."
     },
     "import": {
       "title": "Import Settings & Environment",
@@ -52,18 +58,59 @@
       "summaryCount": "{settings} of {totalSettings} settings, {players} player changes selected",
       "invalidFileError": "Invalid settings file format.",
       "nothingSelected": "No settings or player changes are selected for import.",
-      "noChangesApplied": "No changes were applied.",
       "errorOccurred": "An error occurred while importing settings.",
       "missingNotice": "Some selected settings belong to modules that are NOT installed on this Foundry server. They can be stored in the database, but will have no effect until the modules are installed.",
-      "missingConfirmWarning": "You have selected {count} setting(s) belonging to uninstalled modules. Do you want to proceed with storing them in the world database?",
       "save": "Import Selected Settings",
       "newValue": "New Value",
       "currentValue": "Current Value",
-      "notFound": "The following users in the import file do not exist in this world and will be skipped",
-      "existingPlayerValues": "Existing players that are unchanged and will be skipped",
-      "updatedPlayer": "Updated player settings for: {name}",
       "warning": "Warning",
-      "warningMessage": "You have chosen not to import the selected modules. If this was unintentional, enable the \"core.moduleConfiguration\" value above."
+      "warningMessage": "You have chosen not to import the selected modules. If this was unintentional, tick \"core.moduleConfiguration\" in the list below.",
+      "newerFileError": "This file was created with a newer version of Nik's Copy Environment. Update the module to import it.",
+      "rejectedError": "The import was rejected and nothing was changed: {error}",
+      "partialError": "The import stopped partway, and some changes were already saved: {error}",
+      "successReloading": "Import finished. Reloading in 4 seconds...",
+      "reloadNow": "Reload Now",
+      "lockedTag": "Locked",
+      "locks": {
+        "permission": "You don't have permission to change this.",
+        "ownRole": "Your own role is never imported, so you can't lock yourself out of the world.",
+        "invalid": "This value isn't valid in this world.",
+        "optOut": "This module doesn't allow its settings to be exported or imported."
+      },
+      "flagName": "Module data: {name}",
+      "fields": {
+        "avatar": "Avatar",
+        "color": "Color",
+        "permissions": "Permissions",
+        "role": "Role"
+      },
+      "plan": {
+        "title": "Confirm Import",
+        "intro": "The import will change:",
+        "world": "World settings: {count}",
+        "user": "Your user settings: {count}",
+        "client": "Settings of this browser: {count}",
+        "folders": "New compendium folders: {count}",
+        "players": "Players: {count}",
+        "missing": "Settings of modules that are not installed: {count}. They have no effect until the modules are installed.",
+        "unknownScope": "Settings of unknown type: {count}. They are saved as world settings. If they are browser or user settings, they will have no effect.",
+        "reloadsOthers": "All connected players will reload as well.",
+        "backup": "Download a backup of the current values first",
+        "confirm": "Import"
+      },
+      "unknownScopeNotice": "This file comes from an older version and doesn't say where the settings of inactive modules are stored. They are marked \"Unknown type\" and not ticked. Enable these modules first and import the file again, or create a new export.",
+      "notGMNotice": "You aren't a GM, so you can only import your own user and browser settings and changes to your own user.",
+      "clientFailed": "These browser settings couldn't be saved. Everything else was imported.",
+      "matchLabel": "Import to:",
+      "matchNone": "Don't import",
+      "merge": "Keep modules and compendiums that only exist here",
+      "mergeHint": "Modules and compendiums that are not in the file keep their current settings in this world. Untick this to replace the module list and the compendium configuration completely."
+    },
+    "scopes": {
+      "world": "World",
+      "user": "User",
+      "client": "Browser",
+      "unknown": "Unknown type"
     }
   }
 }

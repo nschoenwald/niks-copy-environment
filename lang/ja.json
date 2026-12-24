@@ -12,7 +12,6 @@
     },
     "message": "Nik's Copy Environmentで生成したリスト: https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "環境データをクリップボードにコピーしました！",
-    "updatedReloading": "ワールド設定を更新しました。4秒後にワールドを再読み込みします...",
     "filters": {
       "all": "すべて",
       "changed": "変更あり"
@@ -52,16 +51,11 @@
       "summaryCount": "{totalSettings}件中{settings}件の設定、{players}件のプレイヤー変更を選択中",
       "invalidFileError": "設定ファイルの形式が無効です。",
       "nothingSelected": "インポートする設定またはプレイヤー変更が選択されていません。",
-      "noChangesApplied": "変更は適用されませんでした。",
       "errorOccurred": "設定のインポート中にエラーが発生しました。",
       "missingNotice": "選択した設定の一部は、このFoundryサーバーにインストールされていないモジュールのものです。データベースには保存できますが、モジュールがインストールされるまで効果はありません。",
-      "missingConfirmWarning": "未インストールのモジュールの設定を{count}件選択しています。それでもワールドのデータベースに保存しますか？",
       "save": "選択した設定をインポート",
       "newValue": "新しい値",
       "currentValue": "現在の値",
-      "notFound": "インポートファイルに含まれる次のユーザーは、このワールドに存在しないため、スキップされます。",
-      "existingPlayerValues": "次のプレイヤーは変更がないためスキップされます：",
-      "updatedPlayer": "次のプレイヤーの設定を更新しました：{name}",
       "warning": "警告",
       "warningMessage": "選択したモジュールをインポートしないことを選択しました。これが意図しない場合は、上記の「core.moduleConfiguration」値を有効にしてください。"
     }

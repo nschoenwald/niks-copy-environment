@@ -1,6 +1,7 @@
 import { name } from './config.js';
 import Core from './core.js';
 import DataHelper from './data-helper.js';
+import Importer, { ImportError } from './importer.js';
 import SettingsExportApp from './apps/export-app.js';
 import SettingsImportApp from './apps/import-app.js';
 
@@ -9,22 +10,20 @@ Hooks.once('init', function () {
   globalThis.NiksCopyEnvironment = {
     Core,
     DataHelper,
+    Importer,
     SettingsExportApp,
     SettingsImportApp,
     openExport: openExportApp,
     openImport: openImportFilePicker,
   };
 
-  game.settings.register(name, 'selected-properties', {
+  // Only the choices that differ from the default selection. The older 'selected-properties' setting also contained
+  // every unchanged entry as "don't import", so it isn't migrated.
+  game.settings.register(name, 'import-choices', {
     scope: 'client',
     config: false,
     type: Object,
-    default: {
-      'core.time': false,
-      'pf2e.worldClock.worldCreatedOn': false,
-      'dnd5e.systemMigrationVersion': false,
-      'dnd5e.firstRun': false,
-    },
+    default: {},
   });
 
   game.settings.register(name, 'diff-length', {
@@ -65,7 +64,8 @@ function openImportFilePicker() {
       await SettingsImportApp.open(data);
     } catch (e) {
       console.error('Copy Environment | Could not open import dialog:', e);
-      ui.notifications.error(game.i18n.localize('niks-copy-environment.import.errorOccurred'));
+      const message = e instanceof ImportError ? e.message : game.i18n.localize('niks-copy-environment.import.errorOccurred');
+      ui.notifications.error(message);
     }
   });
   input.click();

@@ -12,7 +12,6 @@
     },
     "message": "Lista wygenerowana przez Nik's Copy Environment: https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "Dane środowiskowe skopiowane do schowka!",
-    "updatedReloading": "Zaktualizowano ustawienia świata. Świat zostanie przeładowany za 4 sekundy...",
     "filters": {
       "all": "Wszystkie",
       "changed": "Zmienione"
@@ -52,16 +51,11 @@
       "summaryCount": "Wybrano {settings} z {totalSettings} ustawień, zmian graczy: {players}",
       "invalidFileError": "Nieprawidłowy format pliku ustawień.",
       "nothingSelected": "Nie wybrano żadnych ustawień ani zmian graczy do importu.",
-      "noChangesApplied": "Nie wprowadzono żadnych zmian.",
       "errorOccurred": "Podczas importu ustawień wystąpił błąd.",
       "missingNotice": "Niektóre wybrane ustawienia należą do modułów, które NIE są zainstalowane na tym serwerze Foundry. Można je zapisać w bazie danych, ale nie będą działać, dopóki moduły nie zostaną zainstalowane.",
-      "missingConfirmWarning": "Wybrano ustawienia niezainstalowanych modułów ({count}). Czy mimo to zapisać je w bazie danych świata?",
       "save": "Importuj wybrane ustawienia",
       "newValue": "Nowa wartość",
       "currentValue": "Obecna wartość",
-      "notFound": "Następujący użytkownicy w pliku importu nie istnieją w tym świecie i zostaną pominięci.",
-      "existingPlayerValues": "Istniejący gracze, którzy nie ulegli zmianie i zostaną pominięci:",
-      "updatedPlayer": "Zaktualizowano ustawienia gracza dla: {name}",
       "warning": "Ostrzeżenie",
       "warningMessage": "Wybrane moduły nie zostały zaimportowane. Jeśli było to niezamierzone, włącz powyższą wartość „core.moduleConfiguration”."
     }

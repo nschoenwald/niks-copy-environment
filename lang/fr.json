@@ -12,7 +12,6 @@
     },
     "message": "Liste générée avec Nik's Copy Environment : https://github.com/nschoenwald/niks-copy-environment",
     "copiedToClipboard": "Données d'environnement copiées dans le presse-papier!",
-    "updatedReloading": "Paramètres du monde mis à jour. Rechargement du monde dans 4 secondes...",
     "filters": {
       "all": "Tous",
       "changed": "Modifiés"
@@ -52,16 +51,11 @@
       "summaryCount": "{settings} paramètres sur {totalSettings}, {players} modifications de joueurs sélectionnées",
       "invalidFileError": "Format de fichier de paramètres invalide.",
       "nothingSelected": "Aucun paramètre ni modification de joueur n'est sélectionné pour l'import.",
-      "noChangesApplied": "Aucune modification n'a été appliquée.",
       "errorOccurred": "Une erreur s'est produite lors de l'import des paramètres.",
       "missingNotice": "Certains paramètres sélectionnés appartiennent à des modules qui ne sont PAS installés sur ce serveur Foundry. Ils peuvent être enregistrés dans la base de données, mais n'auront aucun effet tant que les modules ne seront pas installés.",
-      "missingConfirmWarning": "Vous avez sélectionné {count} paramètre(s) appartenant à des modules non installés. Voulez-vous quand même les enregistrer dans la base de données du monde ?",
       "save": "Importer les paramètres sélectionnés",
       "newValue": "Nouvelle Valeur",
       "currentValue": "Valeur actuelle",
-      "notFound": "Les utilisateurs suivants dans le fichier d'importation n'existent pas dans ce monde et seront ignorés.",
-      "existingPlayerValues": "Les joueurs existants qui ne sont pas modifiés seront ignorés:",
-      "updatedPlayer": "Paramètre du joueur mis à jour pour: {name}",
       "warning": "Avertissement",
       "warningMessage": "Vous avez choisi de ne pas importer les modules sélectionnés. Si cela n’était pas intentionnel, activez la valeur \"core.moduleConfiguration\" ci-dessus."
     }

@@ -16,6 +16,20 @@
     </div>
   </div>
 
+  {{#if hasUnknownScopes}}
+  <div class="alert-banner unknown-scope-warning">
+    <i class="fa-solid fa-circle-question" inert></i>
+    <div>{{localize 'niks-copy-environment.import.unknownScopeNotice'}}</div>
+  </div>
+  {{/if}}
+
+  {{#unless isGM}}
+  <div class="alert-banner not-gm-notice">
+    <i class="fa-solid fa-user-lock" inert></i>
+    <div>{{localize 'niks-copy-environment.import.notGMNotice'}}</div>
+  </div>
+  {{/unless}}
+
   <!-- Header / Controls Bar -->
   <header class="app-toolbar">
     <div class="search-bar">
@@ -39,6 +53,9 @@
       <button type="button" class="filter-pill {{#if (eq currentFilter 'missing')}}active{{/if}}" data-action="filterStatus" data-filter="missing">
         <i class="fa-solid fa-triangle-exclamation status-icon missing" inert></i> {{localize 'niks-copy-environment.badges.missing'}} <span class="pill-count">{{counts.missing}}</span>
       </button>
+      <button type="button" class="filter-pill {{#if (eq currentFilter 'system')}}active{{/if}}" data-action="filterStatus" data-filter="system">
+        <i class="fa-solid fa-gear status-icon system" inert></i> {{localize 'niks-copy-environment.badges.system'}} <span class="pill-count">{{counts.system}}</span>
+      </button>
       <button type="button" class="filter-pill {{#if (eq currentFilter 'players')}}active{{/if}}" data-action="filterStatus" data-filter="players">
         <i class="fa-solid fa-users status-icon player" inert></i> {{localize 'niks-copy-environment.badges.players'}} <span class="pill-count">{{players.length}}</span>
       </button>
@@ -46,13 +63,13 @@
 
     <div class="bulk-actions-bar">
       <div class="bulk-buttons">
-        <button type="button" class="button-compact" data-action="toggleAll">
+        <button type="button" class="button-compact" data-action="toggleAll" data-tooltip="niks-copy-environment.actions.shownOnly">
           <i class="fa-solid fa-check-double" inert></i> {{localize 'niks-copy-environment.actions.selectAll'}}
         </button>
-        <button type="button" class="button-compact" data-action="toggleActiveOnly">
-          <i class="fa-solid fa-filter-circle-check" inert></i> {{localize 'niks-copy-environment.actions.activeOnly'}}
+        <button type="button" class="button-compact" data-action="toggleActiveOnly" data-tooltip="niks-copy-environment.actions.shownOnly">
+          <i class="fa-solid fa-filter" inert></i> {{localize 'niks-copy-environment.actions.activeOnly'}}
         </button>
-        <button type="button" class="button-compact" data-action="deselectAll">
+        <button type="button" class="button-compact" data-action="deselectAll" data-tooltip="niks-copy-environment.actions.shownOnly">
           <i class="fa-solid fa-xmark" inert></i> {{localize 'niks-copy-environment.actions.deselectAll'}}
         </button>
       </div>
@@ -79,9 +96,9 @@
 
         <div class="module-badges">
           {{#if (eq group.type 'core')}}
-            <span class="badge badge-core"><i class="fa-solid fa-cube" inert></i> Core</span>
+            <span class="badge badge-core"><i class="fa-solid fa-cube" inert></i> {{localize 'niks-copy-environment.badges.coreGroup'}}</span>
           {{else if (eq group.type 'system')}}
-            <span class="badge badge-system"><i class="fa-solid fa-shield-halved" inert></i> System</span>
+            <span class="badge badge-system"><i class="fa-solid fa-shield-halved" inert></i> {{localize 'niks-copy-environment.badges.systemGroup'}}</span>
           {{else if (eq group.type 'active')}}
             <span class="badge badge-active"><i class="fa-solid fa-circle-check" inert></i> {{localize 'niks-copy-environment.badges.active'}}</span>
           {{else if (eq group.type 'inactive')}}
@@ -97,7 +114,7 @@
         {{#each group.settings as |setting|}}
         <div class="setting-row diff-row" data-key="{{setting.key}}" data-changed="{{setting.isChanged}}">
           <label class="setting-item-label">
-            <input type="checkbox" class="setting-checkbox" data-key="{{setting.key}}" {{#if setting.isSelected}}checked{{/if}} />
+            <input type="checkbox" class="setting-checkbox" data-key="{{setting.key}}" {{checked setting.isSelected}} {{disabled setting.isDisabled}} />
             <div class="setting-info">
               <span class="setting-key">{{setting.key}}</span>
             </div>
@@ -115,10 +132,18 @@
           </div>
 
           <div class="setting-meta">
+            {{#if setting.lock}}
+              <span class="tag tag-locked" data-tooltip="{{localize (concat 'niks-copy-environment.import.locks.' setting.lock)}}"><i class="fa-solid fa-lock" inert></i> {{localize 'niks-copy-environment.import.lockedTag'}}</span>
+            {{/if}}
             {{#if setting.isChanged}}
               <span class="tag tag-modified">{{localize 'niks-copy-environment.export.modifiedTag'}}</span>
             {{else}}
               <span class="tag tag-unchanged">{{localize 'niks-copy-environment.export.unchangedTag'}}</span>
+            {{/if}}
+            {{#if setting.scope}}
+              <span class="tag tag-scope">{{localize (concat 'niks-copy-environment.scopes.' setting.scope)}}</span>
+            {{else}}
+              <span class="tag tag-unknown">{{localize 'niks-copy-environment.scopes.unknown'}}</span>
             {{/if}}
           </div>
         </div>
@@ -129,7 +154,7 @@
 
     <!-- Players Card -->
     {{#if players.length}}
-    <section class="players-card" data-type="players">
+    <section class="players-card" data-type="players" data-has-changes="{{hasPlayerChanges}}" data-search="{{playerSearch}}">
       <div class="module-header">
         <label class="group-select-label">
           <input type="checkbox" class="group-toggle" data-action="toggleGroup" />
@@ -141,7 +166,7 @@
           <span class="module-title">{{localize 'niks-copy-environment.badges.players'}}</span>
         </div>
         <div class="module-badges">
-          <span class="badge badge-player"><i class="fa-solid fa-users" inert></i> Users</span>
+          <span class="badge badge-player"><i class="fa-solid fa-users" inert></i> {{localize 'niks-copy-environment.badges.players'}}</span>
           <span class="badge badge-count">{{players.length}}</span>
         </div>
       </div>
@@ -150,14 +175,24 @@
         {{#each players as |player|}}
         <div class="player-block">
           <div class="player-header">
-            <strong>{{player.name}}</strong>
+            <strong>{{player.sourceName}}</strong>
+            <label class="player-match-label">
+              <span>{{localize 'niks-copy-environment.import.matchLabel'}}</span>
+              <select class="player-match" data-index="{{player.index}}">
+                <option value="">{{localize 'niks-copy-environment.import.matchNone'}}</option>
+                {{#each player.users as |user|}}<option value="{{user.id}}" {{#if user.isMatch}}selected{{/if}}>{{user.name}}</option>{{/each}}
+              </select>
+            </label>
+            {{#unless player.differences.length}}{{#if player.id}}
+            <span class="tag tag-unchanged">{{localize 'niks-copy-environment.export.unchangedTag'}}</span>
+            {{/if}}{{/unless}}
           </div>
           {{#each player.differences as |diff|}}
           <div class="setting-row diff-row">
             <label class="setting-item-label">
-              <input type="checkbox" class="player-field-checkbox" data-player="{{../name}}" data-type="core" data-field="{{diff.field}}" checked />
+              <input type="checkbox" class="player-field-checkbox" data-id="{{diff.id}}" {{checked diff.isSelected}} {{disabled diff.isDisabled}} />
               <div class="setting-info">
-                <span class="setting-name">{{diff.field}}</span>
+                <span class="setting-name">{{#if (eq diff.type 'flag')}}{{localize 'niks-copy-environment.import.flagName' name=diff.field}}{{else}}{{localize (concat 'niks-copy-environment.import.fields.' diff.field)}}{{/if}}</span>
               </div>
             </label>
             <div class="setting-diff-grid">
@@ -170,25 +205,10 @@
                 <span class="diff-value">{{diff.oldString}}</span>
               </div>
             </div>
-          </div>
-          {{/each}}
-          {{#each player.flagDifferences as |flagDiff|}}
-          <div class="setting-row diff-row">
-            <label class="setting-item-label">
-              <input type="checkbox" class="player-field-checkbox" data-player="{{../name}}" data-type="flag" data-field="{{flagDiff.field}}" checked />
-              <div class="setting-info">
-                <span class="setting-name">flag: {{flagDiff.field}}</span>
-              </div>
-            </label>
-            <div class="setting-diff-grid">
-              <div class="diff-block diff-new">
-                <span class="diff-label">{{localize 'niks-copy-environment.import.newValue'}}</span>
-                <span class="diff-value">{{flagDiff.newString}}</span>
-              </div>
-              <div class="diff-block diff-old">
-                <span class="diff-label">{{localize 'niks-copy-environment.import.currentValue'}}</span>
-                <span class="diff-value">{{flagDiff.oldString}}</span>
-              </div>
+            <div class="setting-meta">
+              {{#if diff.lock}}
+              <span class="tag tag-locked" data-tooltip="{{localize (concat 'niks-copy-environment.import.locks.' diff.lock)}}"><i class="fa-solid fa-lock" inert></i> {{localize 'niks-copy-environment.import.lockedTag'}}</span>
+              {{/if}}
             </div>
           </div>
           {{/each}}
@@ -197,32 +217,18 @@
       </div>
     </section>
     {{/if}}
-
-    <!-- Unchanged / Skipped Information -->
-    {{#if notFoundPlayers.length}}
-    <div class="info-note">
-      <i class="fa-solid fa-user-slash" inert></i>
-      <div>
-        <strong>{{localize 'niks-copy-environment.import.notFound'}}:</strong>
-        <span>{{#each notFoundPlayers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
-      </div>
-    </div>
-    {{/if}}
-
-    {{#if notChangedPlayers.length}}
-    <div class="info-note">
-      <i class="fa-solid fa-user-check" inert></i>
-      <div>
-        <strong>{{localize 'niks-copy-environment.import.existingPlayerValues'}}:</strong>
-        <span>{{#each notChangedPlayers}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</span>
-      </div>
-    </div>
-    {{/if}}
   </main>
 
   <!-- Footer Actions -->
   <footer class="app-footer">
-    <div></div>
+    <div class="footer-options">
+      {{#if canMerge}}
+      <label class="footer-checkbox-label" data-tooltip="niks-copy-environment.import.mergeHint">
+        <input type="checkbox" class="merge-lists" {{checked merge}} />
+        <span>{{localize 'niks-copy-environment.import.merge'}}</span>
+      </label>
+      {{/if}}
+    </div>
     <div class="footer-buttons">
       <button type="button" class="button" data-action="close">
         <i class="fa-solid fa-xmark" inert></i> {{localize 'Close'}}

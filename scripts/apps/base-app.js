@@ -41,11 +41,15 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
   static SUMMARY_KEY = '';
 
   /**
-   * Selector matching every selectable checkbox, excluding unrelated options such as footer settings.
-   * @type {string}
+   * Get the checkboxes that can be ticked and aren't hidden by the search or the filters, so that bulk actions never
+   * change something the user doesn't see. Rows of collapsed groups count as shown.
+   * @param {HTMLElement} [root]
+   * @param {string} [selector]
+   * @returns {HTMLInputElement[]}
    */
-  get selectableCheckboxes() {
-    return `.setting-checkbox, ${this.constructor.PLAYER_CHECKBOX}, .group-toggle`;
+  _getShownCheckboxes(root = this.element, selector = `.setting-checkbox, ${this.constructor.PLAYER_CHECKBOX}`) {
+    return Array.from(root.querySelectorAll(selector))
+      .filter((cb) => !cb.disabled && !cb.closest('.hidden-by-filter, .hidden-by-search'));
   }
 
   /**
@@ -83,7 +87,6 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
     const searchInput = this.element.querySelector('.search-input');
     if (searchInput) searchInput.value = this.searchQuery;
     this._applyFilters();
-    this._updateSelectionState();
   }
 
   /**
@@ -132,10 +135,13 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
 
     const playerCard = this.element.querySelector('.players-card');
     if (playerCard) {
-      const matchesFilter = ['all', 'players', 'changed'].includes(this.currentFilter);
-      const matchesSearch = !query || playerCard.textContent.toLowerCase().includes(query);
+      const matchesFilter = ['all', 'players'].includes(this.currentFilter)
+        || (changedOnly && playerCard.dataset.hasChanges === 'true');
+      const matchesSearch = !query || (playerCard.dataset.search ?? playerCard.textContent).toLowerCase().includes(query);
       playerCard.classList.toggle('hidden-by-filter', !matchesFilter || !matchesSearch);
     }
+
+    this._updateSelectionState();
   }
 
   /**
@@ -155,8 +161,9 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
     for (const card of this.element.querySelectorAll('.module-card, .players-card')) {
       const groupToggle = card.querySelector('.group-toggle');
       if (!groupToggle) continue;
-      const boxes = card.querySelectorAll(`.setting-checkbox, ${playerSelector}`);
-      const checked = Array.from(boxes).filter((cb) => cb.checked).length;
+      const boxes = this._getShownCheckboxes(card);
+      const checked = boxes.filter((cb) => cb.checked).length;
+      groupToggle.disabled = boxes.length === 0;
       groupToggle.checked = boxes.length > 0 && checked === boxes.length;
       groupToggle.indeterminate = checked > 0 && checked < boxes.length;
     }
@@ -165,8 +172,17 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
   static #onToggleAccordion(event, target) {
     const card = target.closest('.module-card, .players-card');
     const content = card?.querySelector('.module-settings-list, .players-list');
-    if (!content) return;
-    const collapsed = content.classList.toggle('collapsed');
+    if (content) this._setCollapsed(card, !content.classList.contains('collapsed'));
+  }
+
+  /**
+   * Collapse or expand a card.
+   * @param {HTMLElement|null} card
+   * @param {boolean} collapsed
+   */
+  _setCollapsed(card, collapsed) {
+    if (!card) return;
+    card.querySelector('.module-settings-list, .players-list')?.classList.toggle('collapsed', collapsed);
     const icon = card.querySelector('.collapse-toggle i');
     icon?.classList.toggle('fa-chevron-down', !collapsed);
     icon?.classList.toggle('fa-chevron-right', collapsed);
@@ -175,17 +191,13 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
   static #onToggleGroup(event, target) {
     const card = target.closest('.module-card, .players-card');
     if (card) {
-      for (const cb of card.querySelectorAll(`.setting-checkbox, ${this.constructor.PLAYER_CHECKBOX}`)) {
-        cb.checked = target.checked;
-      }
+      for (const cb of this._getShownCheckboxes(card)) cb.checked = target.checked;
     }
     this._updateSelectionState();
   }
 
   static #onToggleAll(event, target) {
-    for (const cb of this.element.querySelectorAll(this.selectableCheckboxes)) {
-      cb.checked = true;
-    }
+    for (const cb of this._getShownCheckboxes()) cb.checked = true;
     this._updateSelectionState();
   }
 
@@ -193,17 +205,13 @@ export default class SettingsAppBase extends HandlebarsApplicationMixin(Applicat
     for (const card of this.element.querySelectorAll('.module-card')) {
       const type = card.dataset.type;
       const isAllowed = type === MODULE_STATUS.ACTIVE || type === MODULE_STATUS.CORE || type === MODULE_STATUS.SYSTEM;
-      for (const cb of card.querySelectorAll('.setting-checkbox')) {
-        cb.checked = isAllowed;
-      }
+      for (const cb of this._getShownCheckboxes(card, '.setting-checkbox')) cb.checked = isAllowed;
     }
     this._updateSelectionState();
   }
 
   static #onDeselectAll(event, target) {
-    for (const cb of this.element.querySelectorAll(this.selectableCheckboxes)) {
-      cb.checked = false;
-    }
+    for (const cb of this._getShownCheckboxes()) cb.checked = false;
     this._updateSelectionState();
   }
 

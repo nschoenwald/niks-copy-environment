@@ -4,15 +4,28 @@
    Nik's Copy Environment - Modern ApplicationV2 Styles
    All styles are strictly scoped to .niks-copy-environment-app to prevent
    CSS spill into core Foundry sheets and other modules.
+   Colors derive from Foundry's text color, which follows the light or dark
+   theme of the applications, and the window keeps Foundry's own background.
    ========================================================================== */
 
 .niks-copy-environment-app {
-  &.window-app .window-content,
+  --nce-text: var(--color-text-primary);
+  --nce-text-muted: color-mix(in srgb, var(--nce-text) 78%, transparent);
+  --nce-surface: color-mix(in srgb, var(--nce-text) 5%, transparent);
+  --nce-surface-strong: color-mix(in srgb, var(--nce-text) 11%, transparent);
+  --nce-border: color-mix(in srgb, var(--nce-text) 20%, transparent);
+  --nce-accent: var(--color-border-highlight, #ff6400);
+  --nce-green: #22a34a;
+  --nce-yellow: #c98a04;
+  --nce-red: #dc3a3a;
+  --nce-blue: #2b83d6;
+  --nce-indigo: #6568e0;
+  --nce-purple: #a04fe0;
+
   .window-content {
     padding: 0;
     overflow: hidden;
-    background: var(--color-cool-5, #1e1e24);
-    color: var(--color-light-1, #e0e0e0);
+    color: var(--nce-text);
     font-family: var(--font-primary, sans-serif);
   }
 
@@ -23,13 +36,19 @@
     max-height: 100%;
   }
 
+  /* Foundry's empty checkboxes have the same color as the cards in the dark theme. */
+  input[type="checkbox"] {
+    --checkbox-background-color: color-mix(in srgb, var(--nce-text) 60%, transparent);
+    --checkbox-disabled-color: color-mix(in srgb, var(--nce-text) 25%, transparent);
+  }
+
   /* --------------------------------------------------------------------------
      App Toolbar & Controls
      -------------------------------------------------------------------------- */
   .app-toolbar {
     padding: 12px 16px;
-    background: rgba(0, 0, 0, 0.25);
-    border-bottom: 1px solid var(--color-border-dark, rgba(255, 255, 255, 0.1));
+    background: var(--nce-surface-strong);
+    border-bottom: 1px solid var(--nce-border);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -46,7 +65,7 @@
   .search-bar .search-icon {
     position: absolute;
     left: 12px;
-    color: var(--color-text-subtle, #888);
+    color: var(--nce-text-muted);
     font-size: 0.9rem;
     pointer-events: none;
   }
@@ -54,17 +73,17 @@
   .search-bar .search-input {
     width: 100%;
     padding: 8px 12px 8px 34px;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--color-border-light, rgba(255, 255, 255, 0.15));
+    background: var(--nce-surface-strong);
+    border: 1px solid var(--nce-border);
     border-radius: 6px;
-    color: var(--color-light-1, #f0f0f0);
+    color: var(--nce-text);
     font-size: 0.9rem;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
 
   .search-bar .search-input:focus {
     outline: none;
-    border-color: var(--color-border-highlight, #ff6400);
+    border-color: var(--nce-accent);
     box-shadow: 0 0 6px rgba(255, 100, 0, 0.3);
   }
 
@@ -81,9 +100,9 @@
     gap: 6px;
     padding: 4px 10px;
     border-radius: 20px;
-    border: 1px solid var(--color-border-light, rgba(255, 255, 255, 0.12));
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--color-text-light, #bbb);
+    border: 1px solid var(--nce-border);
+    background: var(--nce-surface);
+    color: var(--nce-text);
     font-size: 0.78rem;
     font-weight: 500;
     cursor: pointer;
@@ -91,20 +110,20 @@
   }
 
   .filter-pill:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.25);
+    background: var(--nce-surface-strong);
+    color: var(--nce-text);
+    border-color: var(--nce-border);
   }
 
   .filter-pill.active {
-    background: var(--color-border-highlight, #ff6400);
+    background: var(--nce-accent);
     color: #fff;
-    border-color: var(--color-border-highlight, #ff6400);
+    border-color: var(--nce-accent);
     box-shadow: 0 2px 8px rgba(255, 100, 0, 0.35);
   }
 
   .filter-pill .pill-count {
-    background: rgba(0, 0, 0, 0.35);
+    background: var(--nce-surface-strong);
     padding: 1px 6px;
     border-radius: 10px;
     font-size: 0.72rem;
@@ -112,15 +131,15 @@
   }
 
   .filter-pill.active .pill-count {
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--nce-surface-strong);
   }
 
-  .status-icon.active { color: #4ade80; }
-  .status-icon.inactive { color: #facc15; }
-  .status-icon.orphaned, .status-icon.missing { color: #f87171; }
-  .status-icon.system { color: #60a5fa; }
-  .status-icon.player { color: #c084fc; }
-  .status-icon.changed { color: #38bdf8; }
+  .status-icon.active { color: color-mix(in srgb, var(--nce-green) 65%, var(--nce-text)); }
+  .status-icon.inactive { color: color-mix(in srgb, var(--nce-yellow) 65%, var(--nce-text)); }
+  .status-icon.orphaned, .status-icon.missing { color: color-mix(in srgb, var(--nce-red) 65%, var(--nce-text)); }
+  .status-icon.system { color: color-mix(in srgb, var(--nce-blue) 65%, var(--nce-text)); }
+  .status-icon.player { color: color-mix(in srgb, var(--nce-purple) 65%, var(--nce-text)); }
+  .status-icon.changed { color: color-mix(in srgb, var(--nce-blue) 65%, var(--nce-text)); }
 
   .bulk-actions-bar {
     display: flex;
@@ -137,22 +156,22 @@
 
   .button-compact {
     padding: 3px 8px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--nce-surface);
+    border: 1px solid var(--nce-border);
     border-radius: 4px;
-    color: var(--color-light-2, #ccc);
+    color: var(--nce-text);
     font-size: 0.76rem;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
   .button-compact:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
+    background: var(--nce-surface-strong);
+    color: var(--nce-text);
   }
 
   .selection-summary {
-    color: var(--color-text-subtle, #999);
+    color: var(--nce-text-muted);
     font-size: 0.78rem;
   }
 
@@ -166,7 +185,7 @@
     padding: 10px 16px;
     font-size: 0.82rem;
     line-height: 1.35;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid var(--nce-border);
   }
 
   .alert-banner.hidden {
@@ -174,27 +193,23 @@
   }
 
   .alert-banner.core-module-warning {
-    background: rgba(234, 179, 8, 0.15);
-    color: #fef08a;
-    border-left: 4px solid #eab308;
+    background: color-mix(in srgb, var(--nce-yellow) 15%, transparent);
+    border-left: 4px solid var(--nce-yellow);
   }
 
   .alert-banner.missing-modules-warning {
-    background: rgba(239, 68, 68, 0.18);
-    color: #fecaca;
-    border-left: 4px solid #ef4444;
+    background: color-mix(in srgb, var(--nce-red) 18%, transparent);
+    border-left: 4px solid var(--nce-red);
   }
 
-  .info-note {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 12px 16px;
-    padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border-radius: 6px;
-    font-size: 0.78rem;
-    color: #aaa;
+  .alert-banner.unknown-scope-warning, .alert-banner.sensitive-warning {
+    background: color-mix(in srgb, var(--nce-yellow) 15%, transparent);
+    border-left: 4px solid var(--nce-yellow);
+  }
+
+  .alert-banner.not-gm-notice {
+    background: color-mix(in srgb, var(--nce-blue) 15%, transparent);
+    border-left: 4px solid var(--nce-blue);
   }
 
   /* --------------------------------------------------------------------------
@@ -202,6 +217,7 @@
      -------------------------------------------------------------------------- */
   .app-body {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 12px 16px;
     display: flex;
@@ -209,16 +225,21 @@
     gap: 10px;
   }
 
+  /* The cards clip their content, so without this they would shrink to nothing instead of making the list scroll. */
+  .app-body > * {
+    flex-shrink: 0;
+  }
+
   .module-card, .players-card {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid var(--color-border-dark, rgba(255, 255, 255, 0.08));
+    background: var(--nce-surface-strong);
+    border: 1px solid var(--nce-border);
     border-radius: 8px;
     overflow: hidden;
     transition: border-color 0.2s;
   }
 
   .module-card:hover, .players-card:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: var(--nce-border);
   }
 
   .module-card.hidden-by-filter, .module-card.hidden-by-search,
@@ -231,8 +252,8 @@
     align-items: center;
     gap: 10px;
     padding: 8px 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--nce-surface);
+    border-bottom: 1px solid var(--nce-border);
     user-select: none;
   }
 
@@ -246,14 +267,14 @@
   .collapse-toggle {
     background: none;
     border: none;
-    color: var(--color-text-subtle, #888);
+    color: var(--nce-text-muted);
     padding: 2px 6px;
     cursor: pointer;
     font-size: 0.8rem;
   }
 
   .collapse-toggle:hover {
-    color: #fff;
+    color: var(--nce-text);
   }
 
   .module-title-wrap {
@@ -267,13 +288,13 @@
   .module-title {
     font-weight: 600;
     font-size: 0.88rem;
-    color: #fff;
+    color: var(--nce-text);
   }
 
   .module-version {
     font-size: 0.72rem;
-    color: var(--color-text-subtle, #888);
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--nce-text-muted);
+    background: var(--nce-surface);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -297,44 +318,44 @@
   }
 
   .badge-active {
-    background: rgba(34, 197, 94, 0.16);
-    color: #4ade80;
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: color-mix(in srgb, var(--nce-green) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-green) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-green) 30%, transparent);
   }
 
   .badge-inactive {
-    background: rgba(234, 179, 8, 0.16);
-    color: #facc15;
-    border: 1px solid rgba(234, 179, 8, 0.3);
+    background: color-mix(in srgb, var(--nce-yellow) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-yellow) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-yellow) 30%, transparent);
   }
 
   .badge-orphaned, .badge-missing {
-    background: rgba(239, 68, 68, 0.16);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--nce-red) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-red) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-red) 30%, transparent);
   }
 
   .badge-core {
-    background: rgba(99, 102, 241, 0.16);
-    color: #818cf8;
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    background: color-mix(in srgb, var(--nce-indigo) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-indigo) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-indigo) 30%, transparent);
   }
 
   .badge-system {
-    background: rgba(14, 165, 233, 0.16);
-    color: #38bdf8;
-    border: 1px solid rgba(14, 165, 233, 0.3);
+    background: color-mix(in srgb, var(--nce-blue) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-blue) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-blue) 30%, transparent);
   }
 
   .badge-player {
-    background: rgba(168, 85, 247, 0.16);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: color-mix(in srgb, var(--nce-purple) 16%, transparent);
+    color: color-mix(in srgb, var(--nce-purple) 65%, var(--nce-text));
+    border: 1px solid color-mix(in srgb, var(--nce-purple) 30%, transparent);
   }
 
   .badge-count {
-    background: rgba(255, 255, 255, 0.08);
-    color: #aaa;
+    background: var(--nce-surface);
+    color: var(--nce-text-muted);
   }
 
   /* --------------------------------------------------------------------------
@@ -355,7 +376,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 6px 12px 6px 36px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--nce-border);
     transition: background 0.15s;
   }
 
@@ -364,7 +385,7 @@
   }
 
   .setting-row:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--nce-surface);
   }
 
   .setting-row.hidden-by-search, .setting-row.hidden-by-filter {
@@ -389,18 +410,18 @@
   .setting-name {
     font-size: 0.84rem;
     font-weight: 500;
-    color: #eee;
+    color: var(--nce-text);
   }
 
   .setting-key {
     font-family: var(--font-mono, monospace);
     font-size: 0.74rem;
-    color: var(--color-text-subtle, #888);
+    color: var(--nce-text-muted);
   }
 
   .setting-hint {
     font-size: 0.72rem;
-    color: #999;
+    color: var(--nce-text-muted);
     line-height: 1.25;
   }
 
@@ -419,24 +440,33 @@
   }
 
   .tag-default {
-    background: rgba(255, 255, 255, 0.05);
-    color: #777;
+    background: var(--nce-surface);
+    color: var(--nce-text-muted);
   }
 
   .tag-modified {
-    background: rgba(56, 189, 248, 0.18);
-    color: #38bdf8;
+    background: color-mix(in srgb, var(--nce-blue) 18%, transparent);
+    color: color-mix(in srgb, var(--nce-blue) 65%, var(--nce-text));
     font-weight: 600;
   }
 
   .tag-unchanged {
-    background: rgba(255, 255, 255, 0.05);
-    color: #888;
+    background: var(--nce-surface);
+    color: var(--nce-text-muted);
+  }
+
+  .tag-locked, .tag-unknown, .tag-sensitive {
+    background: color-mix(in srgb, var(--nce-yellow) 18%, transparent);
+    color: color-mix(in srgb, var(--nce-yellow) 65%, var(--nce-text));
+  }
+
+  .setting-row:has(input:disabled) .setting-item-label {
+    cursor: default;
   }
 
   .tag-scope {
-    background: rgba(255, 255, 255, 0.06);
-    color: #aaa;
+    background: var(--nce-surface);
+    color: var(--nce-text-muted);
   }
 
   /* --------------------------------------------------------------------------
@@ -474,29 +504,29 @@
   }
 
   .diff-new {
-    background: rgba(34, 197, 94, 0.08);
-    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: color-mix(in srgb, var(--nce-green) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--nce-green) 20%, transparent);
   }
 
   .diff-new .diff-label {
-    color: #4ade80;
+    color: color-mix(in srgb, var(--nce-green) 65%, var(--nce-text));
   }
 
   .diff-new .diff-value {
-    color: #bbf7d0;
+    color: color-mix(in srgb, var(--nce-green) 65%, var(--nce-text));
   }
 
   .diff-old {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--nce-surface);
+    border: 1px solid var(--nce-border);
   }
 
   .diff-old .diff-label {
-    color: #888;
+    color: var(--nce-text-muted);
   }
 
   .diff-old .diff-value {
-    color: #999;
+    color: var(--nce-text-muted);
   }
 
   /* --------------------------------------------------------------------------
@@ -504,7 +534,7 @@
      -------------------------------------------------------------------------- */
   .player-row {
     padding: 6px 12px 6px 36px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--nce-border);
   }
 
   .player-color-pip {
@@ -512,20 +542,35 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--nce-border);
     margin-top: 4px;
     flex-shrink: 0;
   }
 
   .player-block {
     padding: 8px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--nce-border);
   }
 
   .player-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 0.85rem;
-    color: #c084fc;
+    color: color-mix(in srgb, var(--nce-purple) 65%, var(--nce-text));
     margin-bottom: 6px;
+  }
+
+  .player-match-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--nce-text-muted);
+    font-size: 0.78rem;
+  }
+
+  .player-match {
+    width: 200px;
   }
 
   /* --------------------------------------------------------------------------
@@ -533,8 +578,8 @@
      -------------------------------------------------------------------------- */
   .app-footer {
     padding: 12px 16px;
-    background: rgba(0, 0, 0, 0.35);
-    border-top: 1px solid var(--color-border-dark, rgba(255, 255, 255, 0.1));
+    background: var(--nce-surface-strong);
+    border-top: 1px solid var(--nce-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -546,7 +591,7 @@
     align-items: center;
     gap: 16px;
     font-size: 0.82rem;
-    color: #bbb;
+    color: var(--nce-text-muted);
   }
 
   .footer-checkbox-label {
@@ -563,9 +608,9 @@
   }
 
   .button-primary {
-    background: var(--color-border-highlight, #ff6400) !important;
+    background: var(--nce-accent) !important;
     color: #fff !important;
-    border-color: var(--color-border-highlight, #ff6400) !important;
+    border-color: var(--nce-accent) !important;
     font-weight: 600;
     box-shadow: 0 2px 8px rgba(255, 100, 0, 0.4);
   }

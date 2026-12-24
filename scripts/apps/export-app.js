@@ -61,6 +61,13 @@ export default class SettingsExportApp extends SettingsAppBase {
     });
   }
 
+  /** @override */
+  _updateSelectionState() {
+    super._updateSelectionState();
+    this.element.querySelector('.sensitive-warning')
+      ?.classList.toggle('hidden', !this.element.querySelector('input[data-sensitive]:checked'));
+  }
+
   static #onExportData(event, target) {
     const selectedKeys = new Set();
     for (const cb of this.element.querySelectorAll('.setting-checkbox:checked')) {

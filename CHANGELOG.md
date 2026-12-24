@@ -2,6 +2,36 @@
 
 All notable changes to **Nik's Copy Environment (`niks-copy-environment`)** are documented in this file.
 
+## [14.5.0] - 2026-12-24
+### Added
+- **Import: Summary and Backup**: Before anything is saved, you now see what the import will change, and you can download a backup of the current values. Import the backup to restore them.
+- **Import: All or Nothing**: World settings, user settings, players and compendium folders are now checked together first. If something is rejected, nothing is changed and the dialog stays open, so you can correct your selection.
+- **Import: Merge Module List and Compendium Settings**: Modules and compendiums that only exist in the target world now keep their settings by default. Before, an import disabled such modules. You can still replace the lists completely.
+- **Import: Match Players**: You can now choose which user each player in the file is imported to, for example when names differ between worlds.
+- **Export: Private Data**: Settings that look like passwords or API keys are now marked and unticked, and a warning appears if you include them.
+- **Import: Locked Entries**: Entries you aren't allowed to change are now locked and explain why, instead of being skipped silently. Players can now also import changes to their own user.
+- **Import: System / Core Filter**: The import dialog now has this filter too.
+- **Setting Types**: Both dialogs now show whether a setting belongs to the world, a user or the browser.
+
+### Changed
+- **Foundry 14.371** is now the minimum version.
+- **New Export File Format**: Export files now store where each setting belongs. Older files still work, but settings of inactive modules are unticked in them, because their type is unknown. Create new exports if you can.
+- **Import: Roles and Permissions**: These changes are now unticked by default, and your own role is never imported. Before, an import could take away your GM role and log you out.
+- **Import: Remembered Choices**: Choices from earlier versions are reset once, because they could wrongly leave settings unticked.
+- **Import: Reload**: All connected players now reload after an import that changes the world, not just you.
+- **Light Theme**: Both dialogs now follow Foundry's light or dark theme.
+
+### Fixed
+- **Empty Lists**: Fixed the settings lists in both dialogs being squashed or completely empty in worlds with many modules.
+- **Import: Settings of Inactive Modules**: Fixed browser and user settings being lost when their module wasn't enabled yet.
+- **Import: Skipped Changes**: Fixed settings being left unticked in later imports only because they were unchanged in an earlier one.
+- **Select All, Active Only, Deselect All**: These buttons and the module checkboxes no longer change entries hidden by the search or filters.
+- **Import: Module List Warning**: The warning about not importing the module list no longer appears when the list is the same.
+- **Import: Wrong Files**: Files that don't contain any settings or players now show an error instead of an empty dialog.
+- **Import: Modules That Opt Out**: Settings of modules that don't allow copying are now also locked when a file contains them.
+- **Export: Default and Modified**: Fixed some settings being marked as modified although they still have their default value.
+- **Export: Settings of Uninstalled Modules**: Fixed stored text such as "123" turning into a number.
+
 ## [14.4.3] - 2026-11-30
 ### Changed
 - **Foundry 14.371**: Verified with Foundry 14.371. Nothing else changes.

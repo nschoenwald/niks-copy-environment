@@ -1,6 +1,10 @@
 import { name as moduleName } from './config.js';
 
 /**
+ * Reading, comparing and displaying setting values.
+ */
+
+/**
  * Read the configured maximum diff display length.
  * @returns {number} 0 means "no limit".
  */
@@ -14,7 +18,7 @@ export function getMaxDiffLength() {
  * @param {*} value
  * @returns {*}
  */
-function parseJSON(value) {
+export function parseJSON(value) {
   if (typeof value !== 'string') return value;
   try {
     return JSON.parse(value);
@@ -29,7 +33,7 @@ function parseJSON(value) {
  * @param {*} value
  * @returns {*}
  */
-function toPlainJSON(value) {
+export function toPlainJSON(value) {
   if (value === undefined) return undefined;
   const json = JSON.stringify(value);
   return json === undefined ? undefined : JSON.parse(json);
@@ -49,158 +53,81 @@ export function normalizeColor(c) {
 }
 
 /**
- * WorldSetting represents a world, user or client level setting from an import file.
+ * Get the stored document of a world or user setting.
+ * @param {string} key
+ * @param {string|null} scope  User settings are looked up for the current user
+ * @returns {Setting|undefined}
  */
-export class WorldSetting {
-  /**
-   * @param {{key: string, value: string}} setting  The exported setting (value is a JSON string)
-   * @param {object} [options]
-   * @param {number} [options.maxLength]            Maximum display length of difference strings
-   */
-  constructor(setting, { maxLength = getMaxDiffLength() } = {}) {
-    if (!setting?.key) {
-      throw new Error('Invalid data');
-    }
+export function getSettingDocument(key, scope) {
+  const userId = scope === CONST.SETTING_SCOPES.USER ? game.user.id : null;
+  return game.settings.storage.get('world')?.getSetting(key, userId);
+}
 
-    this.key = setting.key;
-    this.value = setting.value;
-    this.group = this.key.split('.').shift();
-    this.difference = this.calculateDifference(maxLength);
+/**
+ * Read the current value of a setting, whether or not it is registered.
+ * @param {string} key
+ * @param {string|null} scope  Only used for settings that aren't registered
+ * @returns {*} The plain value, or undefined if nothing is stored
+ */
+export function readCurrentValue(key, scope) {
+  const config = game.settings.settings.get(key);
+  if (config) {
+    try {
+      return toPlainJSON(game.settings.get(config.namespace, config.key));
+    } catch (e) {
+      console.error('Copy Environment | Could not read current setting value:', key, e);
+      return undefined;
+    }
   }
-
-  hasChanges() {
-    return this.difference.hasChanges();
+  if (scope === CONST.SETTING_SCOPES.CLIENT) {
+    return parseJSON(game.settings.storage.get('client')?.getItem(key) ?? undefined);
   }
+  return toPlainJSON(getSettingDocument(key, scope)?.value);
+}
 
-  /**
-   * Compares the parsed JSON setting data to handle object key order differences.
-   * @param {number} maxLength
-   * @returns {Difference}
-   */
-  calculateDifference(maxLength) {
-    const [namespace, ...keyParts] = this.key.split('.');
-    let existing;
-    if (game.settings.settings.has(this.key)) {
-      try {
-        existing = toPlainJSON(game.settings.get(namespace, keyParts.join('.')));
-      } catch (e) {
-        console.error('Copy Environment | Could not read current setting value:', this.key, e);
-      }
-    } else {
-      // Not registered (module not installed or not active), compare against the stored world value.
-      const stored = game.settings.storage.get('world')?.getItem(this.key);
-      existing = stored === null || stored === undefined ? undefined : parseJSON(stored);
-    }
-
-    const newValue = parseJSON(this.value);
-    if (foundry.utils.equals(existing, newValue)) {
-      return new Difference(this.key, null, null, maxLength);
-    }
-    return new Difference(this.key, existing, newValue, maxLength);
+/**
+ * Is this the default value of a registered setting?
+ * The default is cast to the type of the setting first, like Foundry does when nothing is stored. The registered default
+ * of a data model is often just an empty object.
+ * @param {object} config  The registered setting configuration
+ * @param {*} value        The current value
+ * @returns {boolean}
+ */
+export function isDefaultValue(config, value) {
+  if (value === config.default) return true;
+  try {
+    const key = `${config.namespace}.${config.key}`;
+    const defaultValue = new foundry.documents.Setting.implementation({ key, value: config.default }).value;
+    return foundry.utils.equals(toPlainJSON(value), toPlainJSON(defaultValue));
+  } catch {
+    return false;
   }
 }
 
 /**
- * PlayerSetting represents a player level setting.
+ * Do two plain values of a setting mean the same?
+ * @param {string} key
+ * @param {*} a
+ * @param {*} b
+ * @returns {boolean}
  */
-export class PlayerSetting {
-  /**
-   * Fields of the `core` export block that are compared and can be imported.
-   * @type {string[]}
-   */
-  static CORE_FIELDS = ['avatar', 'color', 'permissions', 'role'];
-
-  /**
-   * Create a player setting from exported data.
-   * @param {object} setting
-   * @param {object} [options]
-   * @param {number} [options.maxLength]  Maximum display length of difference strings
-   */
-  constructor(setting, { maxLength = getMaxDiffLength() } = {}) {
-    if (!setting) {
-      throw new Error('Invalid data');
-    }
-
-    this.name = setting.name;
-    this.playerNotFound = false;
-    this.playerDifferences = {};
-    this.playerFlagDifferences = {};
-
-    const user = game.users.getName(this.name);
-    if (!user) {
-      this.playerNotFound = true;
-      return;
-    }
-
-    const core = setting.core ?? {};
-    for (const field of PlayerSetting.CORE_FIELDS) {
-      if (!(field in core)) continue;
-      let current = toPlainJSON(user[field]);
-      let incoming = core[field];
-      if (field === 'color') {
-        current = normalizeColor(user.color);
-        incoming = normalizeColor(incoming);
-      }
-      if (!foundry.utils.equals(current, incoming)) {
-        this.playerDifferences[field] = new Difference(field, current, incoming, maxLength);
-      }
-    }
-
-    const userFlags = user.flags ?? {};
-    const flagDiff = foundry.utils.diffObject(userFlags, setting.flags ?? {});
-    for (const [prop, value] of Object.entries(flagDiff)) {
-      this.playerFlagDifferences[prop] = new Difference(prop, userFlags[prop], value, maxLength);
-    }
+export function isSameValue(key, a, b) {
+  if (key === 'core.moduleConfiguration') {
+    // A module that is listed as disabled is the same as a module that isn't listed.
+    const enabled = (value) => Object.keys(value ?? {}).filter((id) => value[id]).sort();
+    return foundry.utils.equals(enabled(a), enabled(b));
   }
-
-  /**
-   * Returns whether this player setting differs from a player of the same name in the current world.
-   * @returns {boolean}
-   */
-  hasChanges() {
-    return this.playerNotFound || this.hasDataChanges();
-  }
-
-  /**
-   * Returns whether this player setting has different data values than a player of the same name in the current world.
-   * Note that if there is not a matching player, there are no data changes.
-   * @see hasChanges
-   * @returns {boolean}
-   */
-  hasDataChanges() {
-    return !foundry.utils.isEmpty(this.playerDifferences) || !foundry.utils.isEmpty(this.playerFlagDifferences);
-  }
+  return foundry.utils.equals(a, b);
 }
 
 /**
- * Difference represents the difference between the existing setting and the proposed setting.
+ * Format a value for display.
+ * @param {*} value
+ * @param {number} [maxLength]  0 for unlimited
+ * @returns {string}
  */
-export class Difference {
-  /**
-   * Create a setting difference.
-   * @param {string} name
-   * @param {*} oldValue
-   * @param {*} newValue
-   * @param {number} [maxLength]  Maximum display length of the difference strings, 0 for unlimited
-   */
-  constructor(name, oldValue, newValue, maxLength = getMaxDiffLength()) {
-    this.name = name;
-    if (oldValue !== newValue) {
-      this.oldVal = oldValue;
-      this.oldString = Difference.truncate(JSON.stringify(oldValue), maxLength);
-      this.newVal = newValue;
-      this.newString = Difference.truncate(JSON.stringify(newValue), maxLength);
-    }
-  }
-
-  static truncate(str, maxLength) {
-    if (maxLength && str?.length > maxLength) {
-      return str.substring(0, maxLength) + '...';
-    }
-    return str;
-  }
-
-  hasChanges() {
-    return this.oldVal !== this.newVal;
-  }
+export function toDisplayString(value, maxLength = 0) {
+  const str = JSON.stringify(value);
+  if (str === undefined) return '—';
+  return maxLength && str.length > maxLength ? `${str.substring(0, maxLength)}...` : str;
 }
